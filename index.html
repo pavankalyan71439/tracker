@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Team Availability</h1>
+    <p class="summary">
+      <span id="available-count">{{ available_count }}</span> of {{ users|length }} available
+    </p>
+
+    {% if users %}
+      <ul class="user-list">
+        {% for user in users %}
+          <li class="user-card {{ 'available' if user.available else 'unavailable' }}"
+              data-id="{{ user.id }}">
+            <div class="info">
+              <span class="dot"></span>
+              <span class="name">{{ user.name }}</span>
+              <span class="status">{{ 'Available' if user.available else 'Unavailable' }}</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" class="toggle" {{ 'checked' if user.available }}>
+              <span class="slider"></span>
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No team members found.</p>
+    {% endif %}
+
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
